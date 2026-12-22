@@ -1,0 +1,729 @@
+#bullits3 {
+  --bgreen: #00ed8d;
+  --bwhite: #f3fff9;
+  --bdark: #031b17;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow: hidden;
+
+  background: #031b17;
+
+  color: var(--bwhite);
+
+  font-family: Arial, sans-serif;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  touch-action: none;
+  overscroll-behavior: none;
+
+  isolation: isolate;
+}
+
+#bullits3 *,
+#bullits3 *::before,
+#bullits3 *::after {
+  box-sizing: border-box;
+}
+
+#bullits3 [hidden] {
+  display: none !important;
+}
+
+#bullits3 canvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#bullits3 button {
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+
+  border: 1px solid #ffffff38;
+
+  cursor: pointer;
+
+  color: #fff;
+
+  background: #052f28d9;
+
+  touch-action: none;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 80ms ease,
+    background 100ms ease,
+    opacity 100ms ease;
+}
+
+#bullits3 button.pressed,
+#bullits3 button:active {
+  transform: scale(.93);
+  background: #00aa68;
+}
+
+#bullits3 .b-score {
+  position: absolute;
+
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 17px;
+
+  padding: 10px 22px;
+
+  border: 1px solid #ffffff27;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    120deg,
+    #032c25f2,
+    #071c1cf0
+  );
+
+  box-shadow: 0 7px 35px #0004;
+
+  pointer-events: none;
+}
+
+#bullits3 .b-team {
+  min-width: 66px;
+
+  text-align: center;
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+#bullits3 .b-number {
+  font-size: 31px;
+  line-height: 1;
+
+  font-weight: 1000;
+
+  color: var(--bgreen);
+  white-space: nowrap;
+}
+
+#bullits3 .b-attempts {
+  display: flex;
+  justify-content: center;
+
+  gap: 4px;
+
+  margin-top: 6px;
+}
+
+#bullits3 .b-dot {
+  width: 8px;
+  height: 8px;
+
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+
+  background: #ffffff18;
+}
+
+#bullits3 .b-dot.goal {
+  border-color: #00f596;
+  background: #00e789;
+}
+
+#bullits3 .b-dot.miss {
+  border-color: #ff6b76;
+  background: #f14255;
+}
+
+#bullits3 #bInfo {
+  position: absolute;
+
+  top: calc(max(12px, env(safe-area-inset-top)) + 67px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 7px 14px;
+
+  border-radius: 12px;
+
+  background: #00251ed9;
+
+  white-space: nowrap;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  pointer-events: none;
+}
+
+#bullits3 #bMessage {
+  position: absolute;
+
+  top: 32%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: min(90%, 650px);
+
+  text-align: center;
+
+  font-weight: 1000;
+  font-size: clamp(24px, 5vw, 56px);
+
+  color: white;
+
+  text-shadow:
+    0 3px 12px #000,
+    0 0 32px #003c2c;
+
+  pointer-events: none;
+}
+
+#bullits3 #bCrosshair {
+  position: absolute;
+
+  top: 48%;
+  left: 50%;
+
+  width: 17px;
+  height: 17px;
+
+  border: 2px solid #ffffffeb;
+  border-radius: 50%;
+
+  box-shadow: 0 0 5px #000b;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+#bullits3 #bCrosshair::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 4px;
+  height: 4px;
+
+  background: #00ed8d;
+  border-radius: 50%;
+}
+
+#bullits3 #bStick {
+  position: absolute;
+
+  left: max(28px, env(safe-area-inset-left));
+  bottom: max(27px, env(safe-area-inset-bottom));
+
+  display: grid;
+  place-items: center;
+
+  width: clamp(115px, 19vmin, 175px);
+  aspect-ratio: 1;
+
+  background: #052f2860;
+
+  border: 2px solid #ffffff75;
+  border-radius: 50%;
+
+  box-shadow:
+    inset 0 0 28px #001c1750,
+    0 5px 25px #001c1720;
+
+  touch-action: none;
+}
+
+#bullits3 #bKnob {
+  width: 43%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    130deg,
+    #00ed8df2,
+    #008b56f2
+  );
+
+  border: 2px solid #ffffff9b;
+
+  box-shadow: 0 5px 20px #00332366;
+
+  pointer-events: none;
+}
+
+#bullits3 .b-actions {
+  position: absolute;
+
+  right: max(25px, env(safe-area-inset-right));
+  bottom: max(25px, env(safe-area-inset-bottom));
+
+  display: flex;
+  align-items: flex-end;
+
+  gap: 11px;
+}
+
+#bullits3 #bShot,
+#bullits3 #bSave {
+  width: clamp(96px, 17vmin, 150px);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #00e98be8,
+    #008a56ed
+  );
+
+  color: #002d20;
+
+  border: 3px solid #b3ffdc;
+
+  font-size: clamp(12px, 2.2vmin, 18px);
+
+  box-shadow:
+    0 8px 35px #00412c52,
+    inset 0 0 14px #ffffff4d;
+}
+
+#bullits3 #bRush {
+  width: 118px;
+  height: 49px;
+
+  font-size: 10px;
+
+  border-radius: 16px;
+}
+
+#bullits3 #bLeft,
+#bullits3 #bRight {
+  width: 47px;
+  height: 47px;
+
+  border-radius: 15px;
+
+  font-size: 22px;
+}
+
+#bullits3 #bPower {
+  position: absolute;
+
+  left: 50%;
+  bottom: max(27px, env(safe-area-inset-bottom));
+
+  transform: translateX(-50%);
+
+  width: min(25%, 250px);
+  height: 12px;
+
+  background: #032a22b8;
+
+  border: 1px solid #fff7;
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+#bullits3 #bPowerFill {
+  height: 100%;
+  width: 0%;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #00eb8c,
+    #e2ff77,
+    #ff993a
+  );
+}
+
+#bullits3 .b-top {
+  position: absolute;
+
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+
+  display: flex;
+  gap: 7px;
+}
+
+#bullits3 .b-top button {
+  width: 42px;
+  height: 42px;
+
+  font-size: 19px;
+
+  border-radius: 13px;
+}
+
+#bullits3 #bNetwork {
+  position: absolute;
+
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+
+  padding: 8px 10px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  color: #b4ffe2;
+
+  background: #03251ed9;
+
+  border-radius: 11px;
+
+  pointer-events: none;
+}
+
+#bullits3 #bOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background: #001b17bf;
+}
+
+#bullits3 .b-overlay-panel {
+  width: min(100%, 430px);
+
+  padding: 26px;
+
+  text-align: center;
+
+  border: 1px solid #ffffff28;
+  border-radius: 24px;
+
+  background: #073b31;
+}
+
+#bullits3 .b-overlay-panel h2 {
+  margin: 0 0 15px;
+
+  color: white;
+
+  font-size: 26px;
+}
+
+#bullits3 .b-overlay-panel p {
+  color: #b2d9ca;
+  line-height: 1.5;
+}
+
+#bullits3 .b-overlay-panel button {
+  width: 100%;
+
+  min-height: 50px;
+
+  margin-top: 12px;
+  padding: 13px;
+
+  border-radius: 15px;
+
+  background: #00e58a;
+  color: #00291d;
+}
+
+.b3-menu {
+  position: relative;
+  overflow: hidden;
+
+  padding: 23px;
+
+  border-radius: 25px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      #008c5539,
+      transparent 60%
+    ),
+    linear-gradient(145deg, #094638, #04251f);
+
+  border: 1px solid #00ec8b31;
+}
+
+.b3-menu .b3-version {
+  display: inline-flex;
+
+  margin-bottom: 12px;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  color: #7dffb6;
+
+  background: #00e88c17;
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.b3-menu h1 {
+  margin: 8px 0;
+
+  color: white;
+
+  font-size: clamp(28px, 6vw, 46px);
+  font-weight: 1000;
+}
+
+.b3-menu p {
+  color: #b0d4c7;
+  line-height: 1.5;
+}
+
+.b3-menu button {
+  margin-top: 12px;
+}
+
+.b3-menu .b3-soon {
+  opacity: .72;
+
+  border: 1px dashed #ffffff38;
+}
+
+.b3-dialog {
+  width: min(420px, calc(100% - 32px));
+
+  max-height: 88dvh;
+
+  overflow: auto;
+
+  margin: auto;
+  padding: 26px;
+
+  border-radius: 24px;
+
+  color: white;
+
+  background: #073c31;
+
+  border: 1px solid #00e88c38;
+
+  text-align: center;
+}
+
+.b3-dialog::backdrop {
+  background: #00140fd6;
+}
+
+.b3-dialog p {
+  line-height: 1.6;
+  color: #b5d7ca;
+}
+
+.b3-dialog h1 {
+  color: #00ed8d;
+  font-size: 42px;
+}
+
+@media (pointer: fine) {
+  #bullits3 #bStick {
+    opacity: .32;
+  }
+
+  #bullits3 .b-actions {
+    opacity: .62;
+  }
+}
+
+@media (max-height: 480px) {
+  #bullits3 .b-score {
+    padding: 7px 14px;
+    gap: 10px;
+  }
+
+  #bullits3 .b-number {
+    font-size: 25px;
+  }
+
+  #bullits3 .b-team {
+    min-width: 52px;
+    font-size: 10px;
+  }
+
+  #bullits3 #bInfo {
+    top: calc(max(10px, env(safe-area-inset-top)) + 55px);
+    font-size: 10px;
+  }
+
+  #bullits3 #bStick {
+    width: 110px;
+    left: max(18px, env(safe-area-inset-left));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  #bullits3 #bShot,
+  #bullits3 #bSave {
+    width: 94px;
+  }
+
+  #bullits3 .b-actions {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  #bullits3 #bMessage {
+    top: 35%;
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 540px) and (orientation: portrait) {
+  #bullits3 .b-score {
+    gap: 8px;
+    padding: 9px 13px;
+  }
+
+  #bullits3 .b-team {
+    min-width: 46px;
+    font-size: 10px;
+  }
+
+  #bullits3 .b-number {
+    font-size: 24px;
+  }
+
+  #bullits3 #bNetwork {
+    top: 115px;
+    right: 8px;
+  }
+
+  #bullits3 #bStick {
+    width: 105px;
+    left: 15px;
+    bottom: 30px;
+  }
+
+  #bullits3 .b-actions {
+    right: 12px;
+    bottom: 30px;
+    gap: 5px;
+  }
+
+  #bullits3 #bShot,
+  #bullits3 #bSave {
+    width: 88px;
+  }
+
+  #bullits3 #bLeft,
+  #bullits3 #bRight {
+    width: 37px;
+    height: 37px;
+  }
+
+  #bullits3 #bRush {
+    width: 85px;
+    height: 42px;
+    font-size: 9px;
+  }
+
+  #bullits3 #bPower {
+    bottom: 155px;
+    width: 38%;
+  }
+
+  #bullits3 .b-top button {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  #bullits3 #bFullscreen {
+    display: none;
+  }
+}
+
+/* ============================================
+   АК БАРС АЭРОХОККЕЙ
+   ОБНОВЛЕНИЕ 3.0.1
+   СКРЫТИЕ КУРСОРА ВО ВРЕМЯ МАТЧА
+   ============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Скрываем курсор во время игры */
+
+  #bullits3:has(#bOverlay[hidden]),
+  #bullits3:has(#bOverlay[hidden]) * {
+    cursor: none !important;
+  }
+
+  /* Возвращаем курсор в игровом меню */
+
+  #bullits3 #bOverlay:not([hidden]) {
+    cursor: default !important;
+  }
+
+  #bullits3 #bOverlay:not([hidden]) button {
+    cursor: pointer !important;
+  }
+
+}
+
+/* ============================================
+   КОНЕЦ ОБНОВЛЕНИЯ 3.0.1
+   ============================================ */
