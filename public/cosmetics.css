@@ -1,0 +1,301 @@
+/* АК БАРС 2.4 — ТВОЙ СТИЛЬ */
+
+#ab24-shop {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: rgba(0, 14, 12, .88);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: inherit;
+}
+
+#ab24-shop[hidden] {
+  display: none;
+}
+
+#ab24-shop * {
+  box-sizing: border-box;
+}
+
+.ab24-window {
+  width: min(100%, 620px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(160deg,#073e34,#041e1b);
+  border: 1px solid #247b60;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 20px 80px #0009;
+  scrollbar-width: thin;
+}
+
+.ab24-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ab24-title {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.ab24-subtitle {
+  color: #76dcb4;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+#ab24-shop button {
+  font-family: inherit;
+  cursor: pointer;
+  color: #fff;
+  border: 1px solid #ffffff1a;
+  background: #ffffff0d;
+  border-radius: 14px;
+  padding: 12px;
+  font-weight: 700;
+  transition: background .2s, border-color .2s;
+  touch-action: manipulation;
+}
+
+#ab24-shop button:hover {
+  background: #ffffff1c;
+}
+
+#ab24-shop button:focus-visible {
+  outline: 2px solid #66ffc2;
+  outline-offset: 3px;
+}
+
+#ab24-shop .ab24-close {
+  font-size: 19px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.ab24-preview {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #12624f,
+    #062922
+  );
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.ab24-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ab24-preview-label {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  color: #ffffff88;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.ab24-tabs {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 5px 2px 12px;
+  scrollbar-width: thin;
+}
+
+#ab24-shop .ab24-tab {
+  white-space: nowrap;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+#ab24-shop .ab24-tab.active {
+  background: #00895d;
+  border-color: #46ffaf;
+}
+
+.ab24-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+
+#ab24-shop .ab24-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 13px 5px;
+  min-height: 130px;
+  font-size: 12px;
+}
+
+#ab24-shop .ab24-item.selected {
+  border-color: #42ffb0;
+  background: #00c88120;
+  box-shadow: inset 0 0 18px #00ff9910;
+}
+
+.ab24-item canvas {
+  width: 64px;
+  height: 64px;
+  max-width: 100%;
+}
+
+.ab24-price {
+  color: #ffdb69;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.ab24-free {
+  color: #63e9ab;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ab24-info {
+  background: #0003;
+  border: 1px solid #ffffff12;
+  border-radius: 17px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.ab24-name {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.ab24-description {
+  font-size: 12px;
+  color: #a4cabc;
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+#ab24-shop .ab24-action {
+  width: 100%;
+  margin-top: 13px;
+  background: linear-gradient(135deg,#00ad72,#007b54);
+  border: 1px solid #38d99d;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+#ab24-shop .ab24-action:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+#ab24-shop .ab24-reset {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+@media (max-width: 390px) {
+  .ab24-window {
+    padding: 12px;
+    border-radius: 19px;
+  }
+
+  .ab24-grid {
+    gap: 7px;
+  }
+
+  .ab24-title {
+    font-size: 17px;
+  }
+
+  #ab24-shop .ab24-item {
+    font-size: 11px;
+    min-height: 115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ab24-shop * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* АК БАРС 2.4.1 — исправление категорий */
+
+#ab24-shop .ab24-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  overflow: visible;
+  padding: 4px 0 14px;
+}
+
+#ab24-shop .ab24-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px;
+  margin: 0 !important;
+  padding: 10px 4px !important;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: normal;
+  text-align: center;
+  border-radius: 12px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff20;
+}
+
+#ab24-shop .ab24-tab.active {
+  background: linear-gradient(135deg,#00ab73,#007e55);
+  border: 1px solid #51ffb5;
+  box-shadow: 0 0 12px #00ff9925;
+}
+
+#ab24-shop .ab24-tab:hover {
+  border-color: #50efac;
+  background-color: #00885c;
+}
+
+#ab24-shop .ab24-tab:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 480px) {
+  #ab24-shop .ab24-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  #ab24-shop .ab24-tab {
+    font-size: 12px;
+    min-height: 44px;
+  }
+}
