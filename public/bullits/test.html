@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <meta
+    name="theme-color"
+    content="#041b16"
+  >
+
+  <meta
+    name="robots"
+    content="noindex, nofollow"
+  >
+
+  <title>
+    АК БАРС АЭРОХОККЕЙ — БУЛЛИТЫ 2.0 | TEST
+  </title>
+
+  <!-- Существующие стили самой игры -->
+
+  <link
+    id="gameStyles"
+    rel="stylesheet"
+    href="./style.css"
+  >
+
+  <style>
+
+    /* ==========================================
+       АК БАРС АЭРОХОККЕЙ
+       ТЕСТОВАЯ СТРАНИЦА 3.0
+       By Arefyev | Пост №20
+       ========================================== */
+
+    html {
+      min-height: 100%;
+      background: #031510;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: #031510;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #testMenu,
+    #testMenu *,
+    #testEmergency,
+    #testEmergency * {
+      box-sizing: border-box;
+    }
+
+    #testMenu[hidden],
+    #testEmergency[hidden],
+    #testError[hidden],
+    #bullits3 [hidden] {
+      display: none !important;
+    }
+
+    #testMenu {
+      position: relative;
+      isolation: isolate;
+
+      min-height: 100vh;
+      min-height: 100dvh;
+
+      display: grid;
+      place-items: center;
+
+      padding:
+        max(22px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(0, 174, 116, 0.24),
+          transparent 55%
+        ),
+
+        radial-gradient(
+          ellipse at 100% 90%,
+          rgba(0, 113, 85, 0.2),
+          transparent 50%
+        ),
+
+        linear-gradient(
+          145deg,
+          #061f19,
+          #03130f 65%,
+          #051b17
+        );
+    }
+
+    #testMenu::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      z-index: -1;
+
+      pointer-events: none;
+
+      background:
+        repeating-linear-gradient(
+          125deg,
+          transparent 0,
+          transparent 52px,
+          rgba(255, 255, 255, 0.018) 53px,
+          transparent 54px
+        );
+    }
+
+    #testMenu::after {
+      content: "";
+
+      position: absolute;
+
+      width: 760px;
+      height: 760px;
+
+      max-width: 130vw;
+
+      border-radius: 50%;
+
+      border: 1px solid rgba(73, 255, 182, 0.08);
+
+      z-index: -1;
+
+      pointer-events: none;
+
+      box-shadow:
+        0 0 0 72px rgba(73, 255, 182, 0.016),
+        0 0 0 145px rgba(73, 255, 182, 0.012);
+    }
+
+    #testMenu .t-panel {
+      width: min(100%, 550px);
+
+      padding: clamp(20px, 5vw, 38px);
+
+      border-radius: 28px;
+
+      background: linear-gradient(
+        155deg,
+        rgba(13, 53, 43, 0.96),
+        rgba(5, 28, 23, 0.98)
+      );
+
+      border: 1px solid rgba(106, 255, 195, 0.17);
+
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    #testMenu .t-top {
+      display: flex;
+
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 10px;
+
+      margin-bottom: 26px;
+    }
+
+    #testMenu .t-version {
+      color: #8cffe0;
+
+      font-size: 11px;
+      font-weight: 800;
+
+      letter-spacing: 1.5px;
+    }
+
+    #testMenu .t-badge {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      padding: 7px 11px;
+
+      border-radius: 100px;
+
+      color: #ffd483;
+
+      background: rgba(255, 189, 61, 0.1);
+
+      border: 1px solid rgba(255, 189, 61, 0.24);
+
+      font-size: 10px;
+      font-weight: 900;
+
+      letter-spacing: 1px;
+    }
+
+    #testMenu .t-logo {
+      margin: 0 auto 15px;
+
+      width: 80px;
+      height: 80px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 25px;
+
+      background: linear-gradient(
+        140deg,
+        #00864f,
+        #005139
+      );
+
+      border: 1px solid rgba(160, 255, 216, 0.45);
+
+      box-shadow: 0 10px 35px rgba(0, 204, 126, 0.18);
+
+      font-size: 43px;
+    }
+
+    #testMenu .t-brand {
+      text-align: center;
+
+      font-size: 12px;
+      font-weight: 900;
+
+      letter-spacing: 3px;
+
+      color: #9ee2c8;
+    }
+
+    #testMenu h1 {
+      text-align: center;
+
+      margin: 10px 0 6px;
+
+      font-size: clamp(34px, 8vw, 53px);
+
+      font-weight: 1000;
+
+      letter-spacing: -1.5px;
+
+      line-height: 1.1;
+
+      color: #ffffff;
+    }
+
+    #testMenu h1 span {
+      color: #37f4a7;
+    }
+
+    #testMenu .t-subtitle {
+      margin: 0 0 25px;
+
+      text-align: center;
+
+      color: #9bbdb1;
+
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    #testMenu .t-features {
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 8px;
+
+      margin-bottom: 22px;
+    }
+
+    #testMenu .t-feature {
+      padding: 13px 6px;
+
+      border-radius: 14px;
+
+      background: rgba(0, 0, 0, 0.2);
+
+      border: 1px solid rgba(255, 255, 255, 0.07);
+
+      text-align: center;
+    }
+
+    #testMenu .t-feature strong {
+      display: block;
+
+      color: #72ffbf;
+
+      font-size: 20px;
+
+      margin-bottom: 5px;
+    }
+
+    #testMenu .t-feature small {
+      font-size: 10px;
+
+      color: #bdd1c9;
+
+      font-weight: 700;
+    }
+
+    #testMenu button,
+    #testEmergency button {
+      font-family: inherit;
+
+      cursor: pointer;
+
+      touch-action: manipulation;
+
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #testMenu .t-play {
+      display: block;
+
+      width: 100%;
+
+      min-height: 66px;
+
+      border: none;
+
+      border-radius: 17px;
+
+      padding: 16px;
+
+      background: linear-gradient(
+        135deg,
+        #35f6a6,
+        #11ca80
+      );
+
+      color: #032b1c;
+
+      font-size: 17px;
+
+      font-weight: 1000;
+
+      letter-spacing: 0.4px;
+
+      box-shadow: 0 8px 28px rgba(24, 222, 137, 0.22);
+
+      transition:
+        transform 0.15s,
+        filter 0.15s;
+    }
+
+    #testMenu .t-play:not(:disabled):hover {
+      filter: brightness(1.08);
+
+      transform: translateY(-2px);
+    }
+
+    #testMenu .t-play:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    #testMenu .t-play:disabled {
+      background: #29493f;
+
+      color: #9ab6aa;
+
+      box-shadow: none;
+
+      cursor: wait;
+    }
+
+    #testMenu .t-soon {
+      margin-top: 11px;
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      gap: 12px;
+
+      width: 100%;
+
+      min-height: 54px;
+
+      border: 1px solid rgba(255, 255, 255, 0.12);
+
+      border-radius: 15px;
+
+      background: rgba(255, 255, 255, 0.035);
+
+      color: #8da49c;
+
+      font-size: 13px;
+      font-weight: 800;
+
+      cursor: not-allowed;
+    }
+
+    #testMenu .t-soon span {
+      background: rgba(255, 255, 255, 0.09);
+
+      border-radius: 7px;
+
+      padding: 5px 8px;
+
+      font-size: 10px;
+
+      color: #b7c6c1;
+    }
+
+    #testMenu .t-local {
+      color: #95bdab;
+
+      font-size: 12px;
+
+      line-height: 1.6;
+
+      text-align: center;
+
+      margin: 15px 0 20px;
+    }
+
+    #testMenu .t-status {
+      padding: 16px;
+
+      border-radius: 15px;
+
+      background: rgba(0, 0, 0, 0.2);
+
+      border: 1px solid rgba(255, 255, 255, 0.065);
+    }
+
+    #testMenu .t-status-title {
+      margin-bottom: 12px;
+
+      font-size: 11px;
+
+      font-weight: 900;
+
+      letter-spacing: 1.5px;
+
+      color: #9cc5b5;
+    }
+
+    #testMenu .t-row {
+      display: flex;
+
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 5px 0;
+
+      font-size: 12px;
+
+      color: #c3d6ce;
+    }
+
+    #testMenu .t-row strong {
+      text-align: right;
+
+      font-size: 12px;
+
+      overflow-wrap: anywhere;
+    }
+
+    #testMenu .t-ok {
+      color: #5dffab;
+    }
+
+    #testMenu .t-wait {
+      color: #ffd17d;
+    }
+
+    #testMenu .t-bad {
+      color: #ff8585;
+    }
+
+    #testMenu details {
+      margin-top: 13px;
+
+      padding: 15px;
+
+      border-radius: 14px;
+
+      background: rgba(255, 255, 255, 0.035);
+
+      border: 1px solid rgba(255, 255, 255, 0.075);
+    }
+
+    #testMenu summary {
+      font-size: 13px;
+
+      font-weight: 800;
+
+      color: #c3e7d8;
+
+      cursor: pointer;
+    }
+
+    #testMenu details p {
+      font-size: 13px;
+
+      line-height: 1.7;
+
+      color: #aac8bb;
+
+      margin: 12px 0 0;
+    }
+
+    #testMenu .t-error {
+      margin-top: 15px;
+
+      padding: 15px;
+
+      background: rgba(255, 57, 57, 0.1);
+
+      border: 1px solid rgba(255, 92, 92, 0.3);
+
+      border-radius: 14px;
+    }
+
+    #testMenu .t-error strong {
+      color: #ff9e9e;
+
+      font-size: 13px;
+    }
+
+    #testMenu .t-error pre {
+      white-space: pre-wrap;
+
+      overflow-wrap: anywhere;
+
+      max-height: 260px;
+
+      overflow: auto;
+
+      color: #ffd5d5;
+
+      font-size: 12px;
+
+      line-height: 1.5;
+    }
+
+    #testMenu .t-retry,
+    #testEmergency button {
+      width: 100%;
+
+      padding: 13px;
+
+      border: 1px solid rgba(255, 255, 255, 0.16);
+
+      border-radius: 10px;
+
+      background: rgba(255, 255, 255, 0.08);
+
+      color: white;
+
+      font-size: 13px;
+
+      font-weight: 800;
+    }
+
+    #testMenu .t-author {
+      margin-top: 24px;
+
+      text-align: center;
+
+      color: #759e8e;
+
+      font-size: 11px;
+
+      letter-spacing: 1px;
+    }
+
+    #testEmergency {
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 2147483647;
+
+      display: grid;
+
+      place-items: center;
+
+      padding: 20px;
+
+      background: rgba(3, 13, 11, 0.97);
+
+      color: white;
+
+      overflow: auto;
+    }
+
+    #testEmergency .t-emergency-panel {
+      width: min(100%, 530px);
+
+      padding: 24px;
+
+      border-radius: 20px;
+
+      border: 1px solid #aa5353;
+
+      background: #261717;
+    }
+
+    #testEmergency h2 {
+      color: #ff9898;
+
+      margin-top: 0;
+    }
+
+    #testEmergency pre {
+      color: #ffd1d1;
+
+      white-space: pre-wrap;
+
+      overflow-wrap: anywhere;
+
+      max-height: 45vh;
+
+      overflow: auto;
+
+      font-size: 12px;
+    }
+
+    #testMenu button:focus-visible,
+    #testMenu summary:focus-visible {
+      outline: 3px solid #88ffcb;
+
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 400px) {
+
+      #testMenu .t-panel {
+        border-radius: 21px;
+      }
+
+      #testMenu .t-brand {
+        letter-spacing: 1.6px;
+      }
+
+      #testMenu .t-play {
+        font-size: 15px;
+      }
+
+    }
+
+    @media (max-height: 550px)
+      and (orientation: landscape) {
+
+      #testMenu {
+        padding-top: 15px;
+        padding-bottom: 15px;
+      }
+
+      #testMenu .t-panel {
+        padding: 20px;
+      }
+
+      #testMenu .t-logo {
+        width: 52px;
+        height: 52px;
+
+        font-size: 30px;
+
+        border-radius: 15px;
+      }
+
+      #testMenu .t-top {
+        margin-bottom: 12px;
+      }
+
+      #testMenu h1 {
+        font-size: 34px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #testMenu * {
+        transition: none !important;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main id="testMenu">
+
+    <section class="t-panel">
+
+      <div class="t-top">
+
+        <div class="t-version">
+          ОБНОВЛЕНИЕ 3.0
+        </div>
+
+        <div class="t-badge">
+          ● TEST BUILD
+        </div>
+
+      </div>
+
+      <div class="t-logo">
+        🏒
+      </div>
+
+      <div class="t-brand">
+        АК БАРС АЭРОХОККЕЙ
+      </div>
+
+      <h1>
+        БУЛЛИТЫ <span>2.0</span>
+      </h1>
+
+      <p class="t-subtitle">
+        Трёхмерный хоккей от первого лица.
+        <br>
+        Забрасывай шайбы и защищай свои ворота.
+      </p>
+
+      <div class="t-features">
+
+        <div class="t-feature">
+          <strong>3D</strong>
+          <small>АРЕНА</small>
+        </div>
+
+        <div class="t-feature">
+          <strong>5+5</strong>
+          <small>ПОПЫТОК</small>
+        </div>
+
+        <div class="t-feature">
+          <strong>2</strong>
+          <small>РОЛИ</small>
+        </div>
+
+      </div>
+
+      <button
+        id="testPlay"
+        class="t-play"
+        type="button"
+        disabled
+      >
+        ЗАГРУЗКА ИГРЫ...
+      </button>
+
+      <button
+        class="t-soon"
+        type="button"
+        disabled
+      >
+        🔒 ИГРАТЬ С ДРУГОМ
+
+        <span>SOON</span>
+      </button>
+
+      <div class="t-local">
+        Локальная тренировка против бота.
+        <br>
+        Без рейтинга, наград и сохранения результата.
+      </div>
+
+      <div
+        class="t-status"
+        aria-live="polite"
+      >
+
+        <div class="t-status-title">
+          ДИАГНОСТИКА ИГРЫ
+        </div>
+
+        <div class="t-row">
+
+          <span>Устройство</span>
+
+          <strong id="testDevice">
+            Определение...
+          </strong>
+
+        </div>
+
+        <div class="t-row">
+
+          <span>WebGL 2</span>
+
+          <strong
+            id="testWebGL"
+            class="t-wait"
+          >
+            Проверка...
+          </strong>
+
+        </div>
+
+        <div class="t-row">
+
+          <span>Three.js</span>
+
+          <strong
+            id="testThree"
+            class="t-wait"
+          >
+            Загрузка...
+          </strong>
+
+        </div>
+
+        <div class="t-row">
+
+          <span>Игровые модули</span>
+
+          <strong
+            id="testModules"
+            class="t-wait"
+          >
+            Загрузка...
+          </strong>
+
+        </div>
+
+        <div class="t-row">
+
+          <span>Стили игры</span>
+
+          <strong
+            id="testCSS"
+            class="t-wait"
+          >
+            Проверка...
+          </strong>
+
+        </div>
+
+        <div class="t-row">
+
+          <span>Качество</span>
+
+          <strong id="testQuality">
+            Автоматическое
+          </strong>
+
+        </div>
+
+        <div class="t-row">
+
+          <span>Режим</span>
+
+          <strong class="t-ok">
+            Локальный
+          </strong>
+
+        </div>
+
+      </div>
+
+      <details>
+
+        <summary>
+          🎮 УПРАВЛЕНИЕ
+        </summary>
+
+        <p>
+          <b>Компьютер:</b>
+          <br>
+          Используйте WASD, мышь и игровые клавиши.
+          Проверьте броски, финты и действия вратаря.
+        </p>
+
+        <p>
+          <b>Телефон:</b>
+          <br>
+          Используйте джойстик, сенсорные кнопки
+          броска, финтов, выхода и отражения.
+        </p>
+
+        <p>
+          Для более удобной игры рекомендуется
+          горизонтальное положение телефона.
+        </p>
+
+      </details>
+
+      <details>
+
+        <summary>
+          🥅 ПРАВИЛА МАТЧА
+        </summary>
+
+        <p>
+          Игрок и бот выполняют по пять попыток.
+          После каждой попытки роли меняются.
+        </p>
+
+        <p>
+          При равном счёте назначаются дополнительные
+          парные попытки до определения победителя.
+        </p>
+
+        <p>
+          В тестовой версии матчи проходят локально.
+          Рейтинговый результат не отправляется.
+        </p>
+
+      </details>
+
+      <div
+        id="testError"
+        class="t-error"
+        hidden
+      >
+
+        <strong>
+          Не удалось подготовить игру
+        </strong>
+
+        <pre id="testErrorText"></pre>
+
+        <button
+          id="testRetry"
+          class="t-retry"
+          type="button"
+        >
+          ПОВТОРИТЬ ЗАГРУЗКУ
+        </button>
+
+      </div>
+
+      <div class="t-author">
+        By Arefyev | Пост №20
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Экран ошибки во время игры -->
+
+  <div
+    id="testEmergency"
+    role="alert"
+    hidden
+  >
+
+    <div class="t-emergency-panel">
+
+      <h2>Ошибка запуска 3D-игры</h2>
+
+      <p>
+        Сделайте скриншот сообщения ниже
+        для исправления ошибки.
+      </p>
+
+      <pre id="testEmergencyText"></pre>
+
+      <button
+        id="testReload"
+        type="button"
+      >
+        ВЕРНУТЬСЯ В МЕНЮ
+      </button>
+
+    </div>
+
+  </div>
+
+  <noscript>
+    Для запуска игры необходимо включить JavaScript.
+  </noscript>
+
+  <script type="module">
+
+    // ==========================================
+    // АК БАРС АЭРОХОККЕЙ 3.0
+    // АВТОНОМНАЯ ТЕСТОВАЯ СТРАНИЦА
+    // ==========================================
+
+    const $ = id => document.getElementById(id);
+
+    const menu = $("testMenu");
+
+    const playButton = $("testPlay");
+
+    const threeURL =
+      "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+
+    let gameModule = null;
+
+    let ready = false;
+
+    let playing = false;
+
+    let failed = false;
+
+    const coarse = window.matchMedia(
+      "(pointer: coarse)"
+    ).matches;
+
+    const low =
+      coarse ||
+      (navigator.hardwareConcurrency || 4) <= 4 ||
+      (navigator.deviceMemory || 8) <= 4;
+
+    $("testDevice").textContent = coarse
+      ? "Сенсорное"
+      : "Компьютер / мышь";
+
+    $("testQuality").textContent = low
+      ? "Авто • Экономное"
+      : "Авто • Стандартное";
+
+    function status(id, text, type = "ok") {
+
+      const element = $(id);
+
+      element.textContent = text;
+
+      element.className = "t-" + type;
+    }
+
+    function describeError(error) {
+
+      if (!error) {
+        return "Неизвестная ошибка";
+      }
+
+      if (typeof error === "string") {
+        return error;
+      }
+
+      return String(
+        error.stack ||
+        error.message ||
+        error
+      );
+    }
+
+    function loadingError(error) {
+
+      console.error("[BULLITS TEST]", error);
+
+      ready = false;
+
+      playButton.disabled = true;
+
+      playButton.textContent =
+        "ЗАПУСК НЕДОСТУПЕН";
+
+      $("testError").hidden = false;
+
+      $("testErrorText").textContent =
+        describeError(error);
+    }
+
+    function emergency(error) {
+
+      if (failed) {
+        return;
+      }
+
+      failed = true;
+
+      console.error(
+        "[BULLITS TEST RUNTIME]",
+        error
+      );
+
+      try {
+        gameModule?.closeBullits?.();
+      } catch (cleanupError) {
+        console.error(cleanupError);
+      }
+
+      playing = false;
+
+      menu.hidden = true;
+
+      $("testEmergencyText").textContent =
+        describeError(error);
+
+      $("testEmergency").hidden = false;
+    }
+
+    window.addEventListener(
+      "error",
+      event => {
+
+        if (!playing) {
+          return;
+        }
+
+        emergency(
+          event.error ||
+          `${event.message}\n` +
+          `${event.filename || ""}:` +
+          `${event.lineno || ""}`
+        );
+      }
+    );
+
+    window.addEventListener(
+      "unhandledrejection",
+      event => {
+
+        if (!playing) {
+          return;
+        }
+
+        emergency(event.reason);
+      }
+    );
+
+    function checkWebGL() {
+
+      const canvas =
+        document.createElement("canvas");
+
+      let gl = null;
+
+      try {
+
+        gl = canvas.getContext(
+          "webgl2",
+          {
+            antialias: false,
+            alpha: false
+          }
+        );
+
+        return Boolean(gl);
+
+      } catch {
+
+        return false;
+
+      } finally {
+
+        if (gl) {
+
+          gl.getExtension(
+            "WEBGL_lose_context"
+          )?.loseContext();
+
+        }
+
+        canvas.remove();
+      }
+    }
+
+    function returnToMenu() {
+
+      if (failed) {
+        return;
+      }
+
+      playing = false;
+
+      menu.hidden = false;
+
+      playButton.disabled = !ready;
+
+      playButton.textContent =
+        "🏒 ИГРАТЬ ПРОТИВ БОТА";
+
+      window.scrollTo(0, 0);
+
+      playButton.focus({
+        preventScroll: true
+      });
+    }
+
+    async function loadGame() {
+
+      let stage = "testWebGL";
+
+      try {
+
+        // Проверяем наличие WebGL 2.
+
+        if (!checkWebGL()) {
+
+          status(
+            "testWebGL",
+            "Не поддерживается",
+            "bad"
+          );
+
+          throw new Error(
+            "WebGL 2 недоступен.\n\n" +
+            "Попробуйте обновить браузер " +
+            "или включить аппаратное ускорение."
+          );
+        }
+
+        status(
+          "testWebGL",
+          "Поддерживается"
+        );
+
+        // Проверяем стили игры.
+
+        stage = "testCSS";
+
+        if (!$("gameStyles").sheet) {
+
+          throw new Error(
+            "Не загружен файл style.css.\n\n" +
+            "Проверьте его наличие в папке bullits."
+          );
+        }
+
+        status(
+          "testCSS",
+          "Загружены"
+        );
+
+        // Проверяем Three.js.
+
+        stage = "testThree";
+
+        const THREE = await import(threeURL);
+
+        if (String(THREE.REVISION) !== "180") {
+
+          throw new Error(
+            "Неожиданная версия Three.js: " +
+            THREE.REVISION
+          );
+        }
+
+        status(
+          "testThree",
+          "0.180.0"
+        );
+
+        // Загружаем настоящий клиентский модуль.
+        // Он самостоятельно импортирует арену,
+        // модели, управление, звуки и физику.
+
+        stage = "testModules";
+
+        gameModule = await import("./main.js");
+
+        const requiredFunctions = [
+          "openBullits",
+          "closeBullits",
+          "isBullitsOpen",
+          "updateBullits",
+          "bullitsEvent"
+        ];
+
+        for (const name of requiredFunctions) {
+
+          if (
+            typeof gameModule[name] !== "function"
+          ) {
+
+            throw new Error(
+              "В main.js отсутствует функция: " +
+              name
+            );
+          }
+        }
+
+        // Проверяем начальное состояние
+        // существующего игрового движка.
+
+        const {
+          BullitsEngine,
+          RULES
+        } = await import("./engine.js");
+
+        const engine = new BullitsEngine();
+
+        const state = engine.snapshot();
+
+        if (
+          !state.attacker ||
+          !state.goalie ||
+          !state.puck ||
+          !state.score ||
+          !state.attempts
+        ) {
+
+          throw new Error(
+            "Движок вернул неполное состояние."
+          );
+        }
+
+        if (RULES.attempts !== 5) {
+
+          throw new Error(
+            "Неожиданное количество попыток: " +
+            RULES.attempts
+          );
+        }
+
+        status(
+          "testModules",
+          "Загружены"
+        );
+
+        ready = true;
+
+        playButton.disabled = false;
+
+        playButton.textContent =
+          "🏒 ИГРАТЬ ПРОТИВ БОТА";
+
+        console.info(
+          "[BULLITS TEST] Модули загружены."
+        );
+
+      } catch (error) {
+
+        status(
+          stage,
+          "Ошибка",
+          "bad"
+        );
+
+        loadingError(error);
+      }
+    }
+
+    // ==========================================
+    // ЗАПУСК ЛОКАЛЬНОЙ ТРЕНИРОВКИ
+    // ==========================================
+
+    function startTraining() {
+
+      if (
+        !ready ||
+        playing ||
+        failed ||
+        !gameModule
+      ) {
+
+        return;
+      }
+
+      playing = true;
+
+      playButton.disabled = true;
+
+      menu.hidden = true;
+
+      try {
+
+        gameModule.openBullits({
+
+          // Используем только тренировочный режим.
+
+          training: true,
+
+          reconnect: false,
+
+          settings: {
+            sound: true,
+            volume: 0.65
+          },
+
+          onExit: returnToMenu
+
+        });
+
+        if (!gameModule.isBullitsOpen()) {
+
+          throw new Error(
+            "Игровой модуль не открылся."
+          );
+        }
+
+        console.info(
+          "[BULLITS TEST] Тренировка запущена."
+        );
+
+      } catch (error) {
+
+        emergency(error);
+      }
+    }
+
+    playButton.addEventListener(
+      "click",
+      startTraining
+    );
+
+    $("testRetry").addEventListener(
+      "click",
+      () => location.reload()
+    );
+
+    $("testReload").addEventListener(
+      "click",
+      () => location.reload()
+    );
+
+    // Запускаем диагностику после загрузки страницы.
+
+    if (document.readyState === "complete") {
+
+      loadGame();
+
+    } else {
+
+      window.addEventListener(
+        "load",
+        loadGame,
+        { once: true }
+      );
+    }
+
+  </script>
+
+</body>
+
+</html>
